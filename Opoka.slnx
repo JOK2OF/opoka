@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Opoka.App/Opoka.App.csproj" />
+    <Project Path="src/Opoka.Core/Opoka.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Opoka.Tests/Opoka.Tests.csproj" />
+  </Folder>
+</Solution>

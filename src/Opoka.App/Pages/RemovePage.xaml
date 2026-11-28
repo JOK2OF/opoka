@@ -1,0 +1,74 @@
+<UserControl x:Class="Opoka.App.Pages.RemovePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="0,0,0,18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="280"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" Margin="0,0,14,0">
+                <RadioButton x:Name="TabStore" Content="Store apps" Style="{StaticResource Chip}" GroupName="src" IsChecked="True" Checked="Source_Changed"/>
+                <RadioButton x:Name="TabDesktop" Content="Desktop programs" Style="{StaticResource Chip}" GroupName="src" Checked="Source_Changed"/>
+            </StackPanel>
+            <TextBox x:Name="Search" Grid.Column="1" Tag="Search apps…" TextChanged="Search_Changed" VerticalAlignment="Top"/>
+            <Button Grid.Column="3" Style="{StaticResource GhostButton}" Click="Refresh_Click" VerticalAlignment="Top">
+                <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE72C;" Style="{StaticResource Icon}" FontSize="12"/><TextBlock Text="Refresh" Margin="8,0,0,0"/></StackPanel>
+            </Button>
+        </Grid>
+
+        <StackPanel Grid.Row="1" Margin="0,8,0,10">
+            <WrapPanel x:Name="Lists">
+                <TextBlock Text="PRE-SELECT" Style="{StaticResource Overline}" VerticalAlignment="Center" Margin="0,0,12,6"/>
+            </WrapPanel>
+            <TextBlock x:Name="ListHint" Style="{StaticResource Caption}" TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <Grid Grid.Row="2">
+            <ListBox x:Name="List" Style="{StaticResource RowList}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="110"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" IsEnabled="{Binding Selectable}" Visibility="{Binding CheckVisibility}" Margin="0,2,14,0" VerticalAlignment="Top" Checked="Sel_Changed" Unchecked="Sel_Changed"/>
+                            <StackPanel Grid.Column="1">
+                                <WrapPanel>
+                                    <TextBlock Text="{Binding Name}" Style="{StaticResource H3}" Margin="0,0,8,0"/>
+                                    <Border Style="{StaticResource Badge}" Margin="0,0,5,0"><TextBlock Text="{Binding Category}" Style="{StaticResource BadgeText}"/></Border>
+                                    <Border Style="{StaticResource Badge}" Background="{DynamicResource SuccessSoft}" Visibility="{Binding ProtectedVisibility}" ToolTip="Required by Windows, the Store, Xbox sign-in or drivers — OPOKA will not remove it.">
+                                        <TextBlock Text="PROTECTED" Style="{StaticResource BadgeText}" Foreground="{DynamicResource Success}"/>
+                                    </Border>
+                                </WrapPanel>
+                                <TextBlock Text="{Binding Meta}" Style="{StaticResource MonoText}" Margin="0,3,0,0"/>
+                                <TextBlock Text="{Binding Why}" Style="{StaticResource Body}" Margin="0,4,0,0" Visibility="{Binding KnowVisibility}"/>
+                                <TextBlock Text="{Binding Consequence}" Style="{StaticResource Caption}" Foreground="{DynamicResource Warning}" Margin="0,2,0,0" Visibility="{Binding KnowVisibility}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <TextBlock Grid.Column="2" Text="{Binding Size}" Style="{StaticResource MonoText}" HorizontalAlignment="Right" VerticalAlignment="Top"/>
+                            <Button Grid.Column="3" Content="Uninstall" Style="{StaticResource GhostButton}" Padding="12,5" Margin="14,0,0,0" VerticalAlignment="Top" Visibility="{Binding UninstallVisibility}" Click="UninstallDesktop_Click"/>
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <StackPanel x:Name="Loading" HorizontalAlignment="Center" VerticalAlignment="Center" Width="320">
+                <TextBlock Text="Reading installed apps…" Style="{StaticResource H3}" HorizontalAlignment="Center"/>
+                <ProgressBar IsIndeterminate="True" Margin="0,12,0,0"/>
+            </StackPanel>
+        </Grid>
+
+        <Border x:Name="ActionBar" Grid.Row="3" Style="{StaticResource Card}" Padding="16,12" Margin="0,10,0,0">
+            <DockPanel>
+                <Button x:Name="RemoveBtn" DockPanel.Dock="Right" Style="{StaticResource DangerButton}" Click="Remove_Click" Content="Remove selected…"/>
+                <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Margin="0,0,8,0" Click="ClearSel_Click" Content="Clear selection"/>
+                <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Margin="0,0,8,0" Click="SelectAll_Click" Content="Select all"/>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="SelText" Style="{StaticResource H3}"/>
+                    <TextBlock Text="Store apps are removed for your account with Remove-AppxPackage and can be reinstalled from the Microsoft Store." Style="{StaticResource Caption}"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>
